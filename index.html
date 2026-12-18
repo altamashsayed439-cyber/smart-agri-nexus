@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Smart Agri Nexus | AI Agriculture</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">🌱 Smart Agri Nexus</div>
+  <div class="profile">AI Powered Smart Farming</div>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h3>MAIN MENU</h3>
+
+    <a href="#dashboard">🏠 Dashboard</a>
+    <a href="#monitoring">🌿 Soil Monitoring</a>
+    <a href="#recommend">🤖 AI Crop Prediction</a>
+    <a href="#weather">🌤 Live Weather</a>
+    <a href="#iot">📡 IoT Sensors</a>
+    <a href="#irrigation">💧 Irrigation</a>
+    <a href="#insights">📈 Crop Insights</a>
+  </aside>
+
+  <main class="main" id="dashboard">
+
+    <section class="welcome">
+      <div>
+        <h1>Smart Agriculture Dashboard</h1>
+        <p>Monitor your farm. Analyze your soil. Grow smarter.</p>
+      </div>
+
+      <span class="status">● System Online</span>
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+      <div class="stat-card">
+        <span>🌡 Temperature</span>
+        <h2 id="temperature">--</h2>
+        <small>Live weather</small>
+      </div>
+
+      <div class="stat-card">
+        <span>💧 Soil Moisture</span>
+        <h2 id="moisture">--</h2>
+        <small>IoT sensor</small>
+      </div>
+
+      <div class="stat-card">
+        <span>🌿 Soil pH</span>
+        <h2 id="ph">6.5</h2>
+        <small>Enter soil pH below</small>
+      </div>
+
+      <div class="stat-card">
+        <span>🌧 Rainfall</span>
+        <h2 id="rainfall">--</h2>
+        <small>Live weather</small>
+      </div>
+
+    </section>
+
+    <!-- SOIL MONITORING -->
+
+    <section class="panel" id="monitoring">
+
+      <h2>🌱 Farm Monitoring</h2>
+
+      <p>Track your soil moisture measurements.</p>
+
+      <canvas id="farmChart"></canvas>
+
+      <button onclick="refreshSensors()">
+        Refresh Demo Chart
+      </button>
+
+    </section>
+
+    <!-- AI CROP PREDICTION -->
+
+    <section class="panel" id="recommend">
+
+      <h2>🤖 AI Crop Recommendation</h2>
+
+      <p>Enter soil and climate information to predict a suitable crop.</p>
+
+      <div class="form-grid">
+
+        <label>
+          Nitrogen (N)
+          <input type="number" id="nitrogen" value="80" min="0">
+        </label>
+
+        <label>
+          Phosphorus (P)
+          <input type="number" id="phosphorus" value="40" min="0">
+        </label>
+
+        <label>
+          Potassium (K)
+          <input type="number" id="potassium" value="40" min="0">
+        </label>
+
+        <label>
+          Soil pH
+          <input type="number" id="soilPh" value="6.5" min="0" max="14" step="0.1">
+        </label>
+
+        <label>
+          Rainfall (mm)
+          <input type="number" id="soilRainfall" value="100" min="0">
+        </label>
+
+        <label>
+          Temperature (°C)
+          <input type="number" id="soilTemperature" value="28">
+        </label>
+
+        <label>
+          Humidity (%)
+          <input type="number" id="humidity" value="60" min="0" max="100">
+        </label>
+
+      </div>
+
+      <button onclick="recommendCrop()">
+        Predict Best Crop
+      </button>
+
+      <div id="recommendation" class="result">
+        Your AI crop prediction will appear here.
+      </div>
+
+    </section>
+
+    <!-- LIVE WEATHER -->
+
+    <section class="panel" id="weather">
+
+      <h2>🌤 Live Weather Monitoring</h2>
+
+      <div class="weather-search">
+
+        <input
+          type="text"
+          id="city"
+          value="Hyderabad"
+          placeholder="Enter city name"
+        >
+
+        <button onclick="loadWeather()">
+          Get Weather
+        </button>
+
+      </div>
+
+      <div id="weatherResult">
+        Loading weather information...
+      </div>
+
+      <p class="weather-credit">
+        Weather data powered by Open-Meteo
+      </p>
+
+    </section>
+
+    <!-- IOT MONITORING -->
+
+    <section class="panel" id="iot">
+
+      <h2>📡 IoT Soil Sensor Monitoring</h2>
+
+      <p id="sensorConnection">
+        Waiting for ESP32 connection...
+      </p>
+
+      <div class="iot-grid">
+
+        <div>
+          <h3>💧 Soil Moisture</h3>
+          <h2 id="iotMoisture">--</h2>
+        </div>
+
+        <div>
+          <h3>🌡 Soil Temperature</h3>
+          <h2 id="iotTemperature">--</h2>
+        </div>
+
+        <div>
+          <h3>🌱 Soil Status</h3>
+          <h2 id="iotStatus">Unknown</h2>
+        </div>
+
+      </div>
+
+      <button onclick="loadSensorData()">
+        Refresh Sensor Data
+      </button>
+
+    </section>
+
+    <!-- IRRIGATION -->
+
+    <section class="panel" id="irrigation">
+
+      <h2>💧 Smart Irrigation Control</h2>
+
+      <p>Manage the demonstration irrigation interface.</p>
+
+      <div class="irrigation-status" id="irrigationStatus">
+        Irrigation is OFF
+      </div>
+
+      <button
+        onclick="toggleIrrigation()"
+        id="irrigationButton"
+      >
+        Turn ON Irrigation
+      </button>
+
+      <small>
+        Demo control only. No physical pump is connected.
+      </small>
+
+    </section>
+
+    <!-- CROP INSIGHTS -->
+
+    <section class="panel" id="insights">
+
+      <h2>📈 Smart Farming Insights</h2>
+
+      <div class="insights">
+
+        <div>
+          🌾 Rice
+          <strong>Suitable in wet conditions</strong>
+        </div>
+
+        <div>
+          🌽 Maize
+          <strong>Moderate water requirements</strong>
+        </div>
+
+        <div>
+          🥜 Groundnut
+          <strong>Well-drained soil preferred</strong>
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer>
+      <p>
+        © 2026 Smart Agri Nexus |
+        Smart Farming for a Better Future 🌱
+      </p>
+    </footer>
+
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
